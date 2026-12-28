@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DBAL Notation Timeline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DIALLO BEATS AUDIO LAB</p>
+        <h1>Notation Timeline</h1>
+        <p class="subtitle">Edit MIDI, score, chords, and lyrics on one musical grid.</p>
+      </div>
+      <div class="actions">
+        <button id="playButton" class="primary">▶ Play</button>
+        <button id="resetButton">Reset example</button>
+        <button id="exportButton">Export JSON</button>
+        <label class="file-button">Import JSON<input id="importInput" type="file" accept="application/json"></label>
+      </div>
+    </header>
+
+    <section class="transport panel">
+      <label>Tempo <input id="tempoInput" type="number" min="30" max="240" step="1"></label>
+      <label>Time signature <select id="signatureInput"><option value="4/4">4 / 4</option><option value="3/4">3 / 4</option><option value="6/8">6 / 8</option></select></label>
+      <span id="positionLabel" class="muted">1.1.000</span>
+      <div class="transport-spacer"></div>
+      <span class="legend"><i class="swatch melody"></i> melody <i class="swatch harmony"></i> harmony <i class="swatch bass"></i> bass</span>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar panel">
+        <div class="panel-heading"><h2>Project</h2><span id="noteCount">0 notes</span></div>
+        <div class="project-card"><strong id="projectTitle">Untitled transcription</strong><span>PPQ <b id="ppqLabel">480</b></span></div>
+        <h3>Tracks</h3>
+        <button class="track active"><i class="dot melody"></i> Vocal melody <span>lead</span></button>
+        <button class="track"><i class="dot harmony"></i> Harmony stem <span>harmony</span></button>
+        <button class="track"><i class="dot bass"></i> Bass stem <span>bass</span></button>
+        <div class="sidebar-help"><strong>Editor shortcuts</strong><p>Click a note to select it. Use the inspector to change pitch, start, duration, or voice. Chords remain locked when marked manual.</p></div>
+      </aside>
+
+      <section class="editor">
+        <div class="panel score-panel"><div class="panel-heading"><h2>Score</h2><span id="measureLabel">Measures 1–2</span></div><div id="score" class="score"></div></div>
+        <div class="panel roll-panel"><div class="panel-heading"><h2>Piano roll</h2><span>tick grid · 480 PPQ</span></div><div id="roll" class="roll"><div id="rollLabels" class="roll-labels"></div><div id="rollCanvas" class="roll-canvas"></div></div></div>
+        <div class="panel lyric-panel"><div class="panel-heading"><h2>Lyrics</h2><span>aligned tokens</span></div><div id="lyrics" class="lyrics"></div></div>
+      </section>
+
+      <aside class="inspector panel"><div class="panel-heading"><h2>Inspector</h2><span id="selectionLabel">Nothing selected</span></div><div id="inspectorContent" class="inspector-content"><p class="muted">Select a MIDI note to edit it.</p></div></aside>
+    </section>
+    <footer><span>Initial release · local symbolic editor</span><span id="statusMessage">Ready</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
